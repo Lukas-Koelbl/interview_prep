@@ -1,0 +1,6 @@
+- name: Install and configure nginx
+  hosts: nginx
+  become: yes
+  roles:
+    - nginx
+    

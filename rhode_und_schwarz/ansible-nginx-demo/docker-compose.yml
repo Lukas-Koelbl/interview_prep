@@ -1,0 +1,19 @@
+services:
+  controller:
+    build: ./controller
+    image: ansible-demo-controller:1.0
+    container_name: ansible-controller
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    depends_on:
+      - nginx-target
+    command: ["sleep", "infinity"]
+
+  nginx-target:
+    build: ./target
+    image: ansible-demo-target:1.0
+    container_name: nginx-target
+    ports:
+      - "8080:80"
+

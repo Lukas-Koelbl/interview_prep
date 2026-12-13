@@ -1,0 +1,21 @@
+{
+    "name": "Ansible nginx demo",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "controller",
+    "runServices": [
+        "nginx-target"
+    ],
+    "workspaceFolder": "/workspace",
+    "shutdownAction": "stopCompose",
+    "overrideCommand": false,
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "redhat.ansible"
+            ],
+            "settings": {
+                "terminal.integrated.cwd": "/workspace/ansible"
+            }
+        }
+    }
+}
